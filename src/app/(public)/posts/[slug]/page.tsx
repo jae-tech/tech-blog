@@ -4,14 +4,23 @@ import { notFound } from "next/navigation";
 import { TagBadge } from "@/components/blog/TagBadge";
 import { ArticleJsonLd } from "@/components/seo/JsonLd";
 import {
+  getAdjacentPosts,
   getPostBySlug,
   getPublishedPostSlugs,
 } from "@/features/posts/post.queries";
 import { MarkdownRenderer } from "@/lib/markdown/render";
+import { estimateReadingMinutes } from "@/lib/markdown/utils";
 import { generatePostMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils/date";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+function wasUpdatedLater(publishedAt: string | null, updatedAt: string) {
+  if (!publishedAt) return false;
+  return (
+    new Date(updatedAt).getTime() - new Date(publishedAt).getTime() > ONE_DAY_MS
+  );
+}
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -41,6 +50,12 @@ export default async function PostPage({ params }: Props) {
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
+  const adjacent = post.published_at
+    ? await getAdjacentPosts(post.published_at).catch(() => null)
+    : null;
+  const readingMinutes = estimateReadingMinutes(post.content ?? "");
+  const showUpdated = wasUpdatedLater(post.published_at, post.updated_at);
+
   return (
     <main
       id="main-content"
@@ -50,10 +65,12 @@ export default async function PostPage({ params }: Props) {
       <ArticleJsonLd
         title={post.title}
         description={post.meta_description ?? post.excerpt ?? ""}
-        url={`${SITE_URL}/posts/${post.slug}`}
+        slug={post.slug}
         publishedAt={post.published_at}
         updatedAt={post.updated_at}
         imageUrl={post.thumbnail_url}
+        keywords={post.tags.map((tag) => tag.name)}
+        section={post.category?.name}
       />
 
       <article>
@@ -72,27 +89,44 @@ export default async function PostPage({ params }: Props) {
             {post.title}
           </h1>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          {(post.meta_description ?? post.excerpt) && (
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-[var(--muted)]">
+              {post.meta_description ?? post.excerpt}
+            </p>
+          )}
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.75rem] text-[var(--muted)]">
             {post.published_at && (
-              <time
-                dateTime={post.published_at}
-                className="font-mono text-[0.75rem] text-[var(--muted)]"
-              >
+              <time dateTime={post.published_at}>
                 {formatDate(post.published_at)}
               </time>
             )}
-
-            {post.tags.length > 0 && (
+            {showUpdated && (
               <>
-                <span className="text-[var(--border)]">·</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {post.tags.map((tag) => (
-                    <TagBadge key={tag.slug} name={tag.name} slug={tag.slug} />
-                  ))}
-                </div>
+                <span aria-hidden="true" className="text-[var(--border)]">
+                  ·
+                </span>
+                <span>
+                  수정{" "}
+                  <time dateTime={post.updated_at}>
+                    {formatDate(post.updated_at)}
+                  </time>
+                </span>
               </>
             )}
+            <span aria-hidden="true" className="text-[var(--border)]">
+              ·
+            </span>
+            <span>{readingMinutes}분 읽기</span>
           </div>
+
+          {post.tags.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {post.tags.map((tag) => (
+                <TagBadge key={tag.slug} name={tag.name} slug={tag.slug} />
+              ))}
+            </div>
+          )}
 
           {/* Divider */}
           <div className="mt-6 h-px w-full bg-[var(--border)]" />
@@ -107,8 +141,47 @@ export default async function PostPage({ params }: Props) {
         )}
       </article>
 
+      {/* Previous / next */}
+      {adjacent && (adjacent.previous || adjacent.next) && (
+        <nav
+          aria-label="이전 글과 다음 글"
+          className="mt-16 grid gap-4 border-t border-[var(--border)] pt-8 sm:grid-cols-2"
+        >
+          {adjacent.previous ? (
+            <Link
+              href={`/posts/${adjacent.previous.slug}`}
+              rel="prev"
+              className="group flex flex-col gap-1"
+            >
+              <span className="font-mono text-[0.6875rem] text-[var(--muted)]">
+                ← 이전 글
+              </span>
+              <span className="text-[0.9375rem] font-medium leading-snug text-[var(--foreground)] transition-colors duration-150 group-hover:text-[var(--accent)]">
+                {adjacent.previous.title}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {adjacent.next && (
+            <Link
+              href={`/posts/${adjacent.next.slug}`}
+              rel="next"
+              className="group flex flex-col gap-1 sm:text-right"
+            >
+              <span className="font-mono text-[0.6875rem] text-[var(--muted)]">
+                다음 글 →
+              </span>
+              <span className="text-[0.9375rem] font-medium leading-snug text-[var(--foreground)] transition-colors duration-150 group-hover:text-[var(--accent)]">
+                {adjacent.next.title}
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
+
       {/* Back link */}
-      <div className="mt-16 pt-8 border-t border-[var(--border)]">
+      <div className="mt-12 border-t border-[var(--border)] pt-8">
         <Link
           href="/posts"
           className="text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--accent)]"

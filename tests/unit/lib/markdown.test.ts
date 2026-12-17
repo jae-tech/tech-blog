@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { extractExcerpt, extractHeadings } from "@/lib/markdown/utils";
+import {
+  estimateReadingMinutes,
+  extractExcerpt,
+  extractHeadings,
+} from "@/lib/markdown/utils";
 
 describe("extractExcerpt", () => {
   it("Markdown 헤딩을 제거한다", () => {
@@ -42,5 +46,20 @@ describe("extractHeadings", () => {
   it("id를 소문자 하이픈 형식으로 생성한다", () => {
     const headings = extractHeadings("## Hello World");
     expect(headings[0].id).toBe("hello-world");
+  });
+});
+
+describe("estimateReadingMinutes", () => {
+  it("짧은 글은 최소 1분이다", () => {
+    expect(estimateReadingMinutes("안녕하세요")).toBe(1);
+  });
+
+  it("글자 수 500자당 약 1분으로 계산한다", () => {
+    expect(estimateReadingMinutes("가".repeat(1500))).toBe(3);
+  });
+
+  it("코드 블록은 줄 수로 계산한다", () => {
+    const code = `\`\`\`ts\n${"const a = 1;\n".repeat(80)}\`\`\``;
+    expect(estimateReadingMinutes(code)).toBe(2);
   });
 });

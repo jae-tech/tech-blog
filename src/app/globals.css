@@ -155,35 +155,34 @@
 }
 
 /* ─── Prose (markdown body) ─────────────────────────────────── */
-@layer components {
-  .prose {
-    --tw-prose-body: var(--foreground);
-    --tw-prose-headings: var(--foreground);
-    --tw-prose-links: var(--accent);
-    --tw-prose-bold: var(--foreground);
-    --tw-prose-counters: var(--muted);
-    --tw-prose-bullets: var(--muted);
-    --tw-prose-hr: var(--border);
-    --tw-prose-quotes: var(--foreground);
-    --tw-prose-quote-borders: var(--border);
-    --tw-prose-captions: var(--muted);
-    --tw-prose-code: var(--foreground);
-    --tw-prose-pre-code: var(--foreground);
-    --tw-prose-pre-bg: var(--surface);
-    --tw-prose-th-borders: var(--border);
-    --tw-prose-td-borders: var(--border);
-  }
+/* typography 플러그인은 utilities layer에 들어가므로, 토큰 연결은 layer 밖에 둬야 다크 모드에서도 적용된다. */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--surface);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
 
-  .prose pre {
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-  }
+.prose pre {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
 
-  .prose code:not(pre code) {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 0.25rem;
-    padding: 0.1em 0.35em;
-    font-size: 0.875em;
-  }
+.prose code:not(pre code) {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+  font-size: 0.875em;
 }
