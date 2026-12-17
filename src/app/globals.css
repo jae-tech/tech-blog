@@ -6,13 +6,13 @@
 /* ─── Design Tokens (DESIGN.md) ─────────────────────────────── */
 :root {
   /* Colors — light mode default */
-  --background: #fafaf9;
-  --surface: #f4f4f0;
-  --surface-2: #eaeae4;
-  --border: #d4d4cc;
-  --foreground: #1a1a1c;
-  --muted: #62625c;
-  --accent: #c2410c;
+  --background: #f7f6f2;
+  --surface: #efede6;
+  --surface-2: #e5e2d8;
+  --border: #d6d2c5;
+  --foreground: #12141f;
+  --muted: #5a5d70;
+  --accent: #2b3fd4;
 
   /* Semantic */
   --success: #15803d;
@@ -44,13 +44,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0e0e10;
-    --surface: #17171a;
-    --surface-2: #1f1f24;
-    --border: #2a2a30;
-    --foreground: #f0eee8;
-    --muted: #a6a5ad;
-    --accent: #fb923c;
+    --background: #0c0e17;
+    --surface: #141725;
+    --surface-2: #1c2033;
+    --border: #272c44;
+    --foreground: #eceae3;
+    --muted: #9ca0b8;
+    --accent: #93a4ff;
     --success: #4ade80;
     --destructive: #f87171;
   }
@@ -119,8 +119,9 @@
   /* Typography scale */
   h1 {
     font-size: 2rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -0.025em;
   }
   h2 {
     font-size: 1.375rem;
@@ -136,6 +137,11 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
   }
 
   :focus-visible {
@@ -185,4 +191,50 @@
   border-radius: 0.25rem;
   padding: 0.1em 0.35em;
   font-size: 0.875em;
+}
+
+/* 본문 가독성: 한글 본문은 줄간격을 넉넉하게, 제목은 굵고 촘촘하게 */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.prose :where(h2, h3, h4) {
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.prose h2 {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.prose h3 {
+  font-weight: 650;
+}
+
+.prose a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--accent);
+  font-style: normal;
+  color: var(--muted);
+}
+
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
 }

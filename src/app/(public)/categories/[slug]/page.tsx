@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostCard } from "@/components/blog/PostCard";
+import { PostList } from "@/components/blog/PostList";
 import { getCategoryBySlug } from "@/features/categories/category.queries";
 import { getPublishedPosts } from "@/features/posts/post.queries";
 import { generateListMetadata } from "@/lib/seo/metadata";
@@ -33,7 +33,7 @@ export default async function CategoryPage({ params }: Props) {
       tabIndex={-1}
       className="mx-auto w-full max-w-[672px] px-6 py-20"
     >
-      <h1 className="mb-1 text-[2rem] font-semibold tracking-tight text-[var(--foreground)]">
+      <h1 className="mb-1 text-[clamp(2.25rem,8vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--foreground)]">
         {category.name}
       </h1>
       {category.description && (
@@ -47,11 +47,7 @@ export default async function CategoryPage({ params }: Props) {
           이 카테고리의 글이 없습니다.
         </p>
       ) : (
-        <div className="flex flex-col">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
+        <PostList posts={posts} />
       )}
     </main>
   );

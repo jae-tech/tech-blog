@@ -34,8 +34,9 @@
 - Tradeoffs: system-following theme reduces authored mood control but respects reader preference without theme UI complexity.
 
 ## Visual language
-- Color: restrained warm-neutral light and dark token sets with amber `#f97316` used sparingly
-- Typography: Pretendard for title/body/UI; JetBrains Mono for code and metadata
+- Color: paper-and-ink light and dark token sets; fountain-pen blue accent (`#2b3fd4` light, `#93a4ff` dark) for links, current state and the 6px top bar
+- Typography: Pretendard for title/body/UI, with 800-weight tightly tracked display titles (home name up to 88px); JetBrains Mono for code and metadata
+- Lists: posts group by year (large year numeral in the gutter), rows are `MM.DD` + title with a 2px ink rule on top of each group
 - Spacing/layout rhythm: 8px base rhythm; public reading column max-width 672px
 - Shape/radius/elevation: subtle borders, 4–12px radii, no decorative elevation
 - Motion: functional color/state transitions only; reduced motion respected
@@ -90,3 +91,4 @@
 | 2026-06-12 | Use Pretendard for title/body/UI | Resolve typography drift and optimize Korean readability |
 | 2026-06-12 | Keep categories contextual | Preserve compact primary navigation |
 | 2026-06-12 | Defer grid texture and reading progress | Contract repair has higher value than decoration |
+| 2026-12-17 | Replace burnt-orange accent with ink blue; add display-weight titles, year-grouped ledger list, top accent bar | Owner found the design too plain; the orange accent also read as a generic default |
