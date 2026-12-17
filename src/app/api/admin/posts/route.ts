@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import {
   createPost,
@@ -28,6 +29,7 @@ export async function POST(req: NextRequest) {
     status: status as PostStatus,
   });
   await upsertTags(post.id, tagSlugs ?? []);
+  revalidatePath("/", "layout");
 
   return NextResponse.json({ id: post.id }, { status: 201 });
 }

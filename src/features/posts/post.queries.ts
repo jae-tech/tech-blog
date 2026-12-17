@@ -104,6 +104,65 @@ export async function getPublishedPostSlugs(): Promise<string[]> {
   return (data ?? []).map((p) => p.slug);
 }
 
+export interface PostSitemapEntry {
+  slug: string;
+  published_at: string | null;
+  updated_at: string;
+}
+
+export async function getPublishedPostSitemapEntries(): Promise<
+  PostSitemapEntry[]
+> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .select("slug, published_at, updated_at")
+    .eq("status", "published")
+    .order("published_at", { ascending: false });
+
+  if (error) throw error;
+  return data ?? [];
+}
+
+export interface AdjacentPost {
+  title: string;
+  slug: string;
+}
+
+/**
+ * 발행일 기준 이전(더 오래된) 글과 다음(더 최신) 글.
+ */
+export async function getAdjacentPosts(publishedAt: string): Promise<{
+  previous: AdjacentPost | null;
+  next: AdjacentPost | null;
+}> {
+  const supabase = await createClient();
+  const [prevResult, nextResult] = await Promise.all([
+    supabase
+      .from("posts")
+      .select("title, slug")
+      .eq("status", "published")
+      .lt("published_at", publishedAt)
+      .order("published_at", { ascending: false })
+      .limit(1),
+    supabase
+      .from("posts")
+      .select("title, slug")
+      .eq("status", "published")
+      .gt("published_at", publishedAt)
+      .order("published_at", { ascending: true })
+      .limit(1),
+  ]);
+
+  if (prevResult.error) throw prevResult.error;
+  if (nextResult.error) throw nextResult.error;
+
+  return {
+    previous: prevResult.data?.[0] ?? null,
+    next: nextResult.data?.[0] ?? null,
+  };
+}
+
 // Supabase는 to-one join도 배열로 반환하므로 배열 타입으로 선언
 interface RawPostListItem {
   id: string;

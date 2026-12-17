@@ -1,3 +1,4 @@
+import { PublicFooter } from "@/components/blog/PublicFooter";
 import { PublicNav } from "@/components/blog/PublicNav";
 
 export default function PublicLayout({
@@ -19,6 +20,7 @@ export default function PublicLayout({
         </div>
       </header>
       {children}
+      <PublicFooter />
     </>
   );
 }

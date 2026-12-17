@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { getPublishedPosts } from "@/features/posts/post.queries";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const SITE_NAME = "jae.tech";
-const SITE_DESCRIPTION = "개발 기술 블로그";
+import {
+  RSS_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site/config";
 
 function escapeXml(str: string): string {
   return str
@@ -29,6 +31,12 @@ export async function GET() {
         ? new Date(post.published_at).toUTCString()
         : new Date().toUTCString();
       const description = post.excerpt ? escapeXml(post.excerpt) : "";
+      const categories = [
+        ...(post.category ? [post.category.name] : []),
+        ...post.tags.map((tag) => tag.name),
+      ]
+        .map((name) => `      <category>${escapeXml(name)}</category>`)
+        .join("\n");
 
       return `    <item>
       <title>${escapeXml(post.title)}</title>
@@ -36,6 +44,7 @@ export async function GET() {
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${pubDate}</pubDate>
       ${description ? `<description>${description}</description>` : ""}
+${categories}
     </item>`;
     })
     .join("\n");
@@ -47,7 +56,7 @@ export async function GET() {
     <link>${SITE_URL}</link>
     <description>${escapeXml(SITE_DESCRIPTION)}</description>
     <language>ko</language>
-    <atom:link href="${SITE_URL}/api/rss" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE_URL}${RSS_PATH}" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>

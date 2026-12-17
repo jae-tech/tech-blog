@@ -22,6 +22,9 @@
 - [x] `lib/utils/slug.ts`, `lib/utils/date.ts`, `lib/utils/string.ts` 유틸 함수
 - [x] 단위 테스트 작성 (slug, date, string, markdown utils — 21개)
 - [x] `proxy.ts` — Supabase 세션 갱신 + `/admin/*` 인증 guard (Next.js 16 proxy 규칙)
+- [x] 홈 소개 섹션("작업 기록과 회고"), 공통 푸터(RSS, GitHub)
+- [x] 글 상세: 요약, 수정일, 읽는 시간, 이전/다음 글 링크 (`getAdjacentPosts`, `estimateReadingMinutes`)
+- [x] 다크 모드에서 Markdown 본문 색이 토큰을 따르지 않던 문제 수정 (prose 토큰을 layer 밖으로)
 
 완료 기준: `pnpm lint && pnpm typecheck && pnpm test && pnpm build` 통과 ✅
 
@@ -50,6 +53,8 @@
 - [x] `api/admin/posts` Route Handler — POST (글 생성), PATCH (글 수정)
 - [x] Zod 스키마로 입력 유효성 검사
 - [x] 관리자 레이아웃 (`/admin/layout.tsx`) — 인증 확인
+- [x] `/admin/posts` 상태별 개수, 상태 필터(`?status=`), 목록에서 발행/발행 취소/삭제 (`PostRowActions`)
+- [x] `api/admin/posts/[id]` DELETE, 상태만 바꾸는 PATCH는 태그 유지, 변경 시 `revalidatePath`
 
 완료 기준: 관리자가 로그인 → 글 작성 → draft 저장 → published 발행 → 공개 페이지에서 확인
 
@@ -69,6 +74,11 @@
 - [x] `src/app/api/rss/route.ts` — RSS 2.0 feed
 - [x] OG 이미지 전략: thumbnail_url 정적 fallback (별도 서버 불필요)
 - [x] 단위 테스트: SEO metadata 생성 함수 10개 (`tests/unit/lib/metadata.test.ts`)
+- [x] `lib/site/config.ts` — 사이트 URL/이름/설명 단일 출처, root `metadataBase`
+- [x] `/api/og` — 썸네일 없는 글/목록용 OG 이미지 자동 생성 (한글 폰트)
+- [x] `BlogPosting` + `WebSite`/`Blog` JSON-LD, 모든 페이지 RSS alternate 링크
+- [x] sitemap에 태그·카테고리 추가, `updated_at` 기준 lastmod
+- [x] `/admin/*` noindex, robots에 `/api/admin/` 차단, 목록 제목 사이트명 중복 수정
 
 완료: `pnpm lint && pnpm typecheck && pnpm test && pnpm build` 통과 ✅ (31 tests)
 

@@ -60,6 +60,21 @@ describe("generatePostMetadata", () => {
     expect(og.images).toBeDefined();
   });
 
+  it("thumbnail_url이 없으면 자동 생성 OG 이미지를 쓴다", () => {
+    const meta = generatePostMetadata(basePost);
+    const og = meta.openGraph as { images: { url: string }[] };
+    expect(og.images[0].url).toBe("/api/og?slug=test-post");
+  });
+
+  it("thumbnail_url이 있으면 그 이미지를 우선한다", () => {
+    const meta = generatePostMetadata({
+      ...basePost,
+      thumbnail_url: "https://example.com/image.jpg",
+    });
+    const og = meta.openGraph as { images: { url: string }[] };
+    expect(og.images[0].url).toBe("https://example.com/image.jpg");
+  });
+
   it("excerpt가 없으면 description이 빈 문자열이다", () => {
     const meta = generatePostMetadata({ ...basePost, excerpt: null });
     expect(meta.description).toBe("");
@@ -67,14 +82,25 @@ describe("generatePostMetadata", () => {
 });
 
 describe("generateListMetadata", () => {
-  it("title에 사이트명이 붙는다", () => {
+  it("title은 template에 맡기고 OG title에는 사이트명이 붙는다", () => {
     const meta = generateListMetadata({
       title: "글 목록",
       description: "모든 글",
       path: "/posts",
     });
-    expect(String(meta.title)).toContain("글 목록");
-    expect(String(meta.title)).toContain("jae.tech");
+    expect(meta.title).toBe("글 목록");
+    const og = meta.openGraph as Record<string, unknown>;
+    expect(String(og.title)).toContain("jae.tech");
+  });
+
+  it("기본 OG 이미지가 포함된다", () => {
+    const meta = generateListMetadata({
+      title: "글 목록",
+      description: "모든 글",
+      path: "/posts",
+    });
+    const og = meta.openGraph as { images: { url: string }[] };
+    expect(og.images[0].url).toBe("/api/og");
   });
 
   it("canonical URL이 path 기반으로 설정된다", () => {
