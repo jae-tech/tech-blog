@@ -1,12 +1,55 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import {
+  AUTHOR_NAME,
+  GITHUB_URL,
+  ogImageUrl,
+  RSS_ALTERNATE_TYPES,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "jae.tech",
-    template: "%s — jae.tech",
+    default: SITE_NAME,
+    template: `%s — ${SITE_NAME}`,
   },
-  description: "개발 경험과 기술을 기록하는 블로그",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: AUTHOR_NAME, url: GITHUB_URL }],
+  creator: AUTHOR_NAME,
+  alternates: {
+    types: RSS_ALTERNATE_TYPES,
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "ko_KR",
+    url: "/",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [{ url: ogImageUrl(), width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [ogImageUrl()],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e10" },
+  ],
 };
 
 export default function RootLayout({
