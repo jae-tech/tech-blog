@@ -31,7 +31,7 @@ export default async function CategoryPage({ params }: Props) {
     <main
       id="main-content"
       tabIndex={-1}
-      className="mx-auto w-full max-w-[672px] px-6 py-20"
+      className="mx-auto w-full max-w-[672px] px-6 py-16"
     >
       <h1 className="mb-1 text-[clamp(2.25rem,8vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--foreground)]">
         {category.name}

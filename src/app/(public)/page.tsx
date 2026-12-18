@@ -35,7 +35,7 @@ export default async function HomePage() {
         >
           {SITE_NAME}
         </h1>
-        <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-relaxed text-[var(--muted)] [word-break:keep-all]">
+        <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-relaxed text-[var(--muted)] [text-wrap:balance] [word-break:keep-all]">
           직접 만들고 부딪히며 배운 것들을 기록합니다. 무엇을 만들었고, 어디서
           막혔고, 다음엔 무엇을 다르게 할지 남겨 둡니다.
         </p>

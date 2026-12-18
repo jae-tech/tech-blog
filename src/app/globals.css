@@ -20,6 +20,14 @@
   --destructive: #b91c1c;
   --info: #60a5fa;
 
+  /* Syntax highlighting — 잉크 블루 계열. 코드 블록(surface) 위에서 5:1 이상 */
+  --code-keyword: var(--accent);
+  --code-string: #0f6b62;
+  --code-number: #5b3fc4;
+  --code-title: #1e2a78;
+  --code-attr: #2f5f9e;
+  --code-comment: var(--muted);
+
   /* shadcn token mapping */
   --card: var(--surface);
   --card-foreground: var(--foreground);
@@ -33,6 +41,9 @@
   --accent-foreground: var(--foreground);
   --input: var(--surface-2);
   --ring: var(--accent);
+
+  /* Layout — 공개 sticky 헤더의 내용 높이(테두리 제외). 앵커 오프셋이 이 값을 따른다. */
+  --header-height: 3.875rem; /* 62px */
 
   /* Border radius */
   --radius: 0.5rem; /* 8px — md */
@@ -53,6 +64,11 @@
     --accent: #93a4ff;
     --success: #4ade80;
     --destructive: #f87171;
+
+    --code-string: #7dd3c0;
+    --code-number: #b8a6ff;
+    --code-title: #c7d0ff;
+    --code-attr: #8ec5ff;
   }
 }
 
@@ -107,6 +123,9 @@
     color: var(--foreground);
     font-size: 1rem;
     line-height: 1.6;
+    /* 한국어는 어절 단위로 줄바꿈하고, 긴 URL처럼 끊을 곳이 없는 문자열만 강제로 나눈다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   code,
@@ -178,6 +197,8 @@
   --tw-prose-pre-bg: var(--surface);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-kbd-shadows: var(--border);
 }
 
 .prose pre {
@@ -191,6 +212,100 @@
   border-radius: 0.25rem;
   padding: 0.1em 0.35em;
   font-size: 0.875em;
+  font-weight: 400;
+}
+
+/* typography 플러그인이 넣는 백틱을 제거한다 (인라인 코드는 배경/테두리로 구분). */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+/* sticky 헤더 아래로 앵커 대상 헤딩이 숨지 않도록 한다.
+   헤더 전체 = 내용 높이 + 위 강조선 6px + 아래 테두리 1px, 여기에 여유 1rem을 더한다. */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: calc(var(--header-height) + 7px + 1rem);
+}
+
+/* 넓은 GFM 표는 페이지 전체가 아니라 표 영역만 가로 스크롤한다. */
+.prose .table-scroll {
+  overflow-x: auto;
+  margin-block: 2em;
+}
+
+.prose .table-scroll > table {
+  margin-block: 0;
+}
+
+/* typography 플러그인의 자동 따옴표와 기울임꼴을 끈다 (한글 기울임은 Pretendard에서 억지로 기울어진다). */
+.prose blockquote {
+  font-style: normal;
+}
+
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+  content: none;
+}
+
+/* 제목 앵커는 호버 없이도 보이도록 옅게 두고, 호버·포커스 시 강조색으로 바꾼다. */
+.prose .heading-anchor {
+  margin-left: 0.4em;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+.prose .heading-anchor:hover {
+  color: var(--accent);
+}
+
+/* ─── Syntax highlighting (rehype-highlight / highlight.js 클래스) ─── */
+.prose .hljs-comment,
+.prose .hljs-quote,
+.prose .hljs-doctag {
+  color: var(--code-comment);
+}
+
+.prose .hljs-keyword,
+.prose .hljs-selector-tag,
+.prose .hljs-meta,
+.prose .hljs-deletion {
+  color: var(--code-keyword);
+}
+
+.prose .hljs-string,
+.prose .hljs-regexp,
+.prose .hljs-char,
+.prose .hljs-addition,
+.prose .hljs-template-tag {
+  color: var(--code-string);
+}
+
+.prose .hljs-number,
+.prose .hljs-literal,
+.prose .hljs-symbol,
+.prose .hljs-bullet,
+.prose .hljs-variable.constant_ {
+  color: var(--code-number);
+}
+
+.prose .hljs-title,
+.prose .hljs-section,
+.prose .hljs-built_in,
+.prose .hljs-type {
+  color: var(--code-title);
+}
+
+.prose .hljs-attr,
+.prose .hljs-attribute,
+.prose .hljs-property,
+.prose .hljs-name,
+.prose .hljs-selector-class,
+.prose .hljs-selector-id,
+.prose .hljs-template-variable {
+  color: var(--code-attr);
 }
 
 /* 본문 가독성: 한글 본문은 줄간격을 넉넉하게, 제목은 굵고 촘촘하게 */

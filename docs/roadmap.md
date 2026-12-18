@@ -25,6 +25,8 @@
 - [x] 홈 소개 섹션("작업 기록과 회고"), 공통 푸터(RSS, GitHub)
 - [x] 글 상세: 요약, 수정일, 읽는 시간, 이전/다음 글 링크 (`getAdjacentPosts`, `estimateReadingMinutes`)
 - [x] 다크 모드에서 Markdown 본문 색이 토큰을 따르지 않던 문제 수정 (prose 토큰을 layer 밖으로)
+- [x] 디자인 감사 반영: 인라인 코드·인용문·표·코드 블록 정리, 한국어 keep-all 줄바꿈, 제목 `#` 앵커와 `--header-height` 연동 오프셋, 페이지 여백 통일
+- [x] `lib/markdown/render.tsx` — 서버 컴포넌트 렌더, rehype-highlight 문법 강조, rehype-raw + rehype-sanitize로 본문 HTML 허용
 
 완료 기준: `pnpm lint && pnpm typecheck && pnpm test && pnpm build` 통과 ✅
 
