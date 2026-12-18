@@ -4,6 +4,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeAutoLinkHeadings, {
   type Options as AutoLinkOptions,
 } from "rehype-autolink-headings";
+import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
@@ -47,7 +48,12 @@ export function MarkdownRenderer({
     <div className={className}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug, [rehypeAutoLinkHeadings, autoLinkOptions]]}
+        rehypePlugins={[
+          rehypeSlug,
+          [rehypeAutoLinkHeadings, autoLinkOptions],
+          // 언어가 지정된 코드 블록만 강조한다 (자동 감지는 끈 기본값 유지).
+          rehypeHighlight,
+        ]}
         components={markdownComponents}
       >
         {content}

@@ -20,6 +20,14 @@
   --destructive: #b91c1c;
   --info: #60a5fa;
 
+  /* Syntax highlighting — 코드 블록(surface) 위에서 4.5:1 이상 */
+  --code-keyword: #b45309;
+  --code-string: #15803d;
+  --code-number: #1d4ed8;
+  --code-title: #6d28d9;
+  --code-attr: #0f766e;
+  --code-comment: var(--muted);
+
   /* shadcn token mapping */
   --card: var(--surface);
   --card-foreground: var(--foreground);
@@ -53,6 +61,12 @@
     --accent: #fb923c;
     --success: #4ade80;
     --destructive: #f87171;
+
+    --code-keyword: #fb923c;
+    --code-string: #86efac;
+    --code-number: #93c5fd;
+    --code-title: #c4b5fd;
+    --code-attr: #5eead4;
   }
 }
 
@@ -234,4 +248,51 @@
 .prose :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
 .prose .heading-anchor:hover {
   color: var(--accent);
+}
+
+/* ─── Syntax highlighting (rehype-highlight / highlight.js 클래스) ─── */
+.prose .hljs-comment,
+.prose .hljs-quote,
+.prose .hljs-doctag {
+  color: var(--code-comment);
+}
+
+.prose .hljs-keyword,
+.prose .hljs-selector-tag,
+.prose .hljs-meta,
+.prose .hljs-deletion {
+  color: var(--code-keyword);
+}
+
+.prose .hljs-string,
+.prose .hljs-regexp,
+.prose .hljs-char,
+.prose .hljs-addition,
+.prose .hljs-template-tag {
+  color: var(--code-string);
+}
+
+.prose .hljs-number,
+.prose .hljs-literal,
+.prose .hljs-symbol,
+.prose .hljs-bullet,
+.prose .hljs-variable.constant_ {
+  color: var(--code-number);
+}
+
+.prose .hljs-title,
+.prose .hljs-section,
+.prose .hljs-built_in,
+.prose .hljs-type {
+  color: var(--code-title);
+}
+
+.prose .hljs-attr,
+.prose .hljs-attribute,
+.prose .hljs-property,
+.prose .hljs-name,
+.prose .hljs-selector-class,
+.prose .hljs-selector-id,
+.prose .hljs-template-variable {
+  color: var(--code-attr);
 }
