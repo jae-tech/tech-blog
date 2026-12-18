@@ -13,6 +13,11 @@ const markdownComponents: Components = {
       <table {...props} />
     </div>
   ),
+  // 긴 코드 줄은 가로 스크롤되므로 표와 같은 이유로 포커스를 받는다.
+  pre: ({ node: _node, ...props }) => (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard reachable
+    <pre tabIndex={0} {...props} />
+  ),
 };
 
 interface MarkdownRendererProps {
