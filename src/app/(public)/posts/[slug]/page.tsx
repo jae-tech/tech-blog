@@ -60,7 +60,7 @@ export default async function PostPage({ params }: Props) {
     <main
       id="main-content"
       tabIndex={-1}
-      className="mx-auto w-full max-w-[672px] px-6 py-20"
+      className="mx-auto w-full max-w-[672px] px-6 py-16"
     >
       <ArticleJsonLd
         title={post.title}
@@ -75,7 +75,7 @@ export default async function PostPage({ params }: Props) {
 
       <article>
         {/* Header */}
-        <header className="mb-12 pt-10">
+        <header className="mb-12">
           {post.category && (
             <Link
               href={`/categories/${post.category.slug}`}
