@@ -16,7 +16,7 @@ export function PublicNav() {
       <Link
         href="/"
         aria-current={pathname === "/" ? "page" : undefined}
-        className="text-[1.125rem] font-semibold tracking-tight text-[var(--foreground)] transition-colors duration-150 hover:text-[var(--accent)]"
+        className="text-[1.25rem] font-extrabold tracking-[-0.04em] text-[var(--foreground)] transition-colors duration-150 hover:text-[var(--accent)]"
       >
         jae.tech
       </Link>
@@ -31,7 +31,7 @@ export function PublicNav() {
                 <Link
                   href={item.href}
                   aria-current={current ? "page" : undefined}
-                  className="text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--foreground)] aria-[current=page]:font-medium aria-[current=page]:text-[var(--foreground)]"
+                  className="text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--foreground)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--foreground)] aria-[current=page]:underline aria-[current=page]:decoration-[var(--accent)] aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]"
                 >
                   {item.label}
                 </Link>

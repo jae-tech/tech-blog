@@ -15,8 +15,8 @@ test.describe("공개 페이지 — nav 존재 확인", () => {
 
     expect(tokens).toEqual(
       expectedDark
-        ? { background: "#0e0e10", foreground: "#f0eee8" }
-        : { background: "#fafaf9", foreground: "#1a1a1c" },
+        ? { background: "#0c0e17", foreground: "#eceae3" }
+        : { background: "#f7f6f2", foreground: "#12141f" },
     );
 
     const postsLink = page
