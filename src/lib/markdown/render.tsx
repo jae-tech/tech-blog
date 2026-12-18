@@ -5,6 +5,8 @@ import rehypeAutoLinkHeadings, {
   type Options as AutoLinkOptions,
 } from "rehype-autolink-headings";
 import rehypeHighlight from "rehype-highlight";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
@@ -19,6 +21,10 @@ const autoLinkOptions: AutoLinkOptions = {
   },
   content: { type: "text", value: "#" },
 };
+
+// 본문 속 HTML(<kbd>, <details> 등)을 렌더하되 GitHub 기준 허용 목록으로 정리한다.
+// remark-gfm 각주가 이미 "user-content-" 접두사를 붙이므로 id에 접두사를 한 번 더 붙이지 않는다.
+const sanitizeSchema = { ...defaultSchema, clobberPrefix: "" };
 
 const markdownComponents: Components = {
   // 스크롤 가능한 영역은 키보드로도 스크롤할 수 있도록 포커스를 받는다.
@@ -49,6 +55,9 @@ export function MarkdownRenderer({
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[
+          rehypeRaw,
+          // sanitize는 HTML을 만드는 플러그인보다 먼저 둔다 (이후 단계 결과가 지워지지 않도록).
+          [rehypeSanitize, sanitizeSchema],
           rehypeSlug,
           [rehypeAutoLinkHeadings, autoLinkOptions],
           // 언어가 지정된 코드 블록만 강조한다 (자동 감지는 끈 기본값 유지).

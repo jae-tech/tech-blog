@@ -189,6 +189,8 @@
   --tw-prose-pre-bg: var(--surface);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-kbd-shadows: var(--border);
 }
 
 .prose pre {
