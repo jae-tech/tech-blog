@@ -188,6 +188,7 @@
   border-radius: 0.25rem;
   padding: 0.1em 0.35em;
   font-size: 0.875em;
+  font-weight: 400;
 }
 
 /* typography 플러그인이 넣는 백틱을 제거한다 (인라인 코드는 배경/테두리로 구분). */
