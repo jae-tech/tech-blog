@@ -1,9 +1,23 @@
 "use client";
 
 import ReactMarkdown, { type Components } from "react-markdown";
-import rehypeAutoLinkHeadings from "rehype-autolink-headings";
+import rehypeAutoLinkHeadings, {
+  type Options as AutoLinkOptions,
+} from "rehype-autolink-headings";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+
+// 제목 끝에 보이는 "#" 링크를 붙여 섹션 주소를 복사할 수 있게 한다.
+// 제목 자체에 id가 있으므로 링크는 보조 기술과 탭 순서에서 뺀다.
+const autoLinkOptions: AutoLinkOptions = {
+  behavior: "append",
+  properties: {
+    className: ["heading-anchor"],
+    ariaHidden: "true",
+    tabIndex: -1,
+  },
+  content: { type: "text", value: "#" },
+};
 
 const markdownComponents: Components = {
   // 스크롤 가능한 영역은 키보드로도 스크롤할 수 있도록 포커스를 받는다.
@@ -33,7 +47,7 @@ export function MarkdownRenderer({
     <div className={className}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug, rehypeAutoLinkHeadings]}
+        rehypePlugins={[rehypeSlug, [rehypeAutoLinkHeadings, autoLinkOptions]]}
         components={markdownComponents}
       >
         {content}

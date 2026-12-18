@@ -221,3 +221,17 @@
 .prose blockquote p:last-of-type::after {
   content: none;
 }
+
+/* 제목 앵커는 호버 없이도 보이도록 옅게 두고, 호버·포커스 시 강조색으로 바꾼다. */
+.prose .heading-anchor {
+  margin-left: 0.4em;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+.prose .heading-anchor:hover {
+  color: var(--accent);
+}
