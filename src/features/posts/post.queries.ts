@@ -77,7 +77,7 @@ export async function getPublishedPosts(options?: {
 export async function getPostBySlug(
   slug: string,
 ): Promise<PostWithRelations | null> {
-  const supabase = await createClient();
+  const supabase = createStaticClient();
   const { data, error } = await supabase
     .from("posts")
     .select(POST_DETAIL_SELECT)
@@ -136,7 +136,7 @@ export async function getAdjacentPosts(publishedAt: string): Promise<{
   previous: AdjacentPost | null;
   next: AdjacentPost | null;
 }> {
-  const supabase = await createClient();
+  const supabase = createStaticClient();
   const [prevResult, nextResult] = await Promise.all([
     supabase
       .from("posts")
