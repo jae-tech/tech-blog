@@ -210,3 +210,13 @@
 .prose .table-scroll > table {
   margin-block: 0;
 }
+
+/* typography 플러그인의 자동 따옴표와 기울임꼴을 끈다 (한글 기울임은 Pretendard에서 억지로 기울어진다). */
+.prose blockquote {
+  font-style: normal;
+}
+
+.prose blockquote p:first-of-type::before,
+.prose blockquote p:last-of-type::after {
+  content: none;
+}
