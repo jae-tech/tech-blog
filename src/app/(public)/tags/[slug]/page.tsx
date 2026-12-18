@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostCard } from "@/components/blog/PostCard";
+import { PostList } from "@/components/blog/PostList";
 import { getPublishedPosts } from "@/features/posts/post.queries";
 import { getTagBySlug } from "@/features/tags/tag.queries";
 import { generateListMetadata } from "@/lib/seo/metadata";
@@ -33,18 +33,14 @@ export default async function TagPage({ params }: Props) {
       tabIndex={-1}
       className="mx-auto w-full max-w-[672px] px-6 py-16"
     >
-      <h1 className="mb-10 text-[2rem] font-semibold tracking-tight text-[var(--foreground)]">
+      <h1 className="mb-10 text-[clamp(2.25rem,8vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--foreground)]">
         #{tag.name}
       </h1>
 
       {posts.length === 0 ? (
         <p className="text-[var(--muted)] text-sm">이 태그의 글이 없습니다.</p>
       ) : (
-        <div className="flex flex-col">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
+        <PostList posts={posts} />
       )}
     </main>
   );

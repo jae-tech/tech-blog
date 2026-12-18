@@ -80,13 +80,13 @@ export default async function PostPage({ params }: Props) {
           {post.category && (
             <Link
               href={`/categories/${post.category.slug}`}
-              className="mb-4 inline-block font-mono text-[0.6875rem] uppercase tracking-widest text-[var(--accent)] transition-colors duration-150 hover:text-[var(--foreground)]"
+              className="mb-4 inline-block text-sm font-semibold text-[var(--accent)] underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:decoration-[var(--accent)]"
             >
               {post.category.name}
             </Link>
           )}
 
-          <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-tight tracking-tight text-[var(--foreground)]">
+          <h1 className="text-[clamp(2rem,6vw,3rem)] font-extrabold leading-[1.15] tracking-[-0.035em] [word-break:keep-all] text-[var(--foreground)]">
             {post.title}
           </h1>
 
@@ -130,7 +130,7 @@ export default async function PostPage({ params }: Props) {
           )}
 
           {/* Divider */}
-          <div className="mt-6 h-px w-full bg-[var(--border)]" />
+          <div className="mt-8 h-[3px] w-12 bg-[var(--accent)]" />
         </header>
 
         {/* Body */}

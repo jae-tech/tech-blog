@@ -14,7 +14,7 @@ export default function PublicLayout({
       >
         본문으로 건너뛰기
       </a>
-      <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-sm">
+      <header className="sticky top-0 z-50 border-t-[6px] border-t-[var(--accent)] border-b border-b-[var(--border)] bg-[var(--background)]/85 backdrop-blur-sm">
         <div className="mx-auto flex h-[var(--header-height)] w-full max-w-[672px] items-center justify-between px-6">
           <PublicNav />
         </div>

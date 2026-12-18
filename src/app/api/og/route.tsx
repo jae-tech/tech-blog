@@ -7,11 +7,11 @@ import { formatDate } from "@/lib/utils/date";
 
 const SIZE = { width: 1200, height: 630 };
 const COLORS = {
-  background: "#fafaf9",
-  foreground: "#1a1a1c",
-  muted: "#62625c",
-  border: "#d4d4cc",
-  accent: "#c2410c",
+  background: "#f7f6f2",
+  foreground: "#12141f",
+  muted: "#5a5d70",
+  border: "#d6d2c5",
+  accent: "#2b3fd4",
 };
 
 async function loadPostSummary(slug: string | null) {

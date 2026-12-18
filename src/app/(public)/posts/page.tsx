@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PostCard } from "@/components/blog/PostCard";
+import { PostList } from "@/components/blog/PostList";
 import { getPublishedPosts } from "@/features/posts/post.queries";
 import { generateListMetadata } from "@/lib/seo/metadata";
 
@@ -18,7 +18,7 @@ export default async function PostsPage() {
       tabIndex={-1}
       className="mx-auto w-full max-w-[672px] px-6 py-16"
     >
-      <h1 className="mb-10 text-[2rem] font-semibold tracking-tight text-[var(--foreground)]">
+      <h1 className="mb-12 text-[clamp(2.25rem,8vw,3.5rem)] font-extrabold leading-none tracking-[-0.04em] text-[var(--foreground)]">
         글 목록
       </h1>
 
@@ -27,11 +27,7 @@ export default async function PostsPage() {
           아직 게시된 글이 없습니다.
         </p>
       ) : (
-        <div className="flex flex-col">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
+        <PostList posts={posts} />
       )}
     </main>
   );
