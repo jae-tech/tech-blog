@@ -186,3 +186,24 @@
   padding: 0.1em 0.35em;
   font-size: 0.875em;
 }
+
+/* typography 플러그인이 넣는 백틱을 제거한다 (인라인 코드는 배경/테두리로 구분). */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
+/* sticky 헤더 아래로 앵커 대상 헤딩이 숨지 않도록 한다. */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 5rem;
+}
+
+/* 넓은 GFM 표는 페이지 전체가 아니라 표 영역만 가로 스크롤한다. */
+.prose .table-scroll {
+  overflow-x: auto;
+  margin-block: 2em;
+}
+
+.prose .table-scroll > table {
+  margin-block: 0;
+}
