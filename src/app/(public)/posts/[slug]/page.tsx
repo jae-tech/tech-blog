@@ -55,6 +55,7 @@ export default async function PostPage({ params }: Props) {
     : null;
   const readingMinutes = estimateReadingMinutes(post.content ?? "");
   const showUpdated = wasUpdatedLater(post.published_at, post.updated_at);
+  const hasAdjacent = Boolean(adjacent?.previous || adjacent?.next);
 
   return (
     <main
@@ -79,7 +80,7 @@ export default async function PostPage({ params }: Props) {
           {post.category && (
             <Link
               href={`/categories/${post.category.slug}`}
-              className="mb-4 inline-block font-mono text-[0.6875rem] uppercase tracking-widest text-[var(--accent)] transition-colors duration-150 hover:text-[var(--accent)]/80"
+              className="mb-4 inline-block font-mono text-[0.6875rem] uppercase tracking-widest text-[var(--accent)] transition-colors duration-150 hover:text-[var(--foreground)]"
             >
               {post.category.name}
             </Link>
@@ -142,7 +143,7 @@ export default async function PostPage({ params }: Props) {
       </article>
 
       {/* Previous / next */}
-      {adjacent && (adjacent.previous || adjacent.next) && (
+      {adjacent && hasAdjacent && (
         <nav
           aria-label="이전 글과 다음 글"
           className="mt-16 grid gap-4 border-t border-[var(--border)] pt-8 sm:grid-cols-2"
@@ -161,7 +162,8 @@ export default async function PostPage({ params }: Props) {
               </span>
             </Link>
           ) : (
-            <span />
+            // 다음 글을 오른쪽 칸에 두기 위한 자리. 한 줄로 쌓이는 모바일에서는 빈 칸이 생기지 않게 숨긴다.
+            <span aria-hidden="true" className="hidden sm:block" />
           )}
           {adjacent.next && (
             <Link
@@ -180,8 +182,12 @@ export default async function PostPage({ params }: Props) {
         </nav>
       )}
 
-      {/* Back link */}
-      <div className="mt-12 border-t border-[var(--border)] pt-8">
+      {/* Back link — 위에 이전/다음 글 영역이 있으면 그 구분선을 함께 쓴다. */}
+      <div
+        className={
+          hasAdjacent ? "mt-10" : "mt-12 border-t border-[var(--border)] pt-8"
+        }
+      >
         <Link
           href="/posts"
           className="text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--accent)]"
