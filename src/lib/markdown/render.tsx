@@ -1,5 +1,5 @@
-"use client";
-
+// "use client"를 두지 않는다: 공개 글 페이지에서는 서버 컴포넌트로 렌더되어
+// 마크다운 라이브러리가 브라우저로 내려가지 않고, 관리자 미리보기(클라이언트)에서는 그대로 클라이언트에서 렌더된다.
 import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeAutoLinkHeadings, {
   type Options as AutoLinkOptions,
