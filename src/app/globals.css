@@ -20,12 +20,12 @@
   --destructive: #b91c1c;
   --info: #60a5fa;
 
-  /* Syntax highlighting — 코드 블록(surface) 위에서 4.5:1 이상 */
-  --code-keyword: #b45309;
-  --code-string: #15803d;
-  --code-number: #1d4ed8;
-  --code-title: #6d28d9;
-  --code-attr: #0f766e;
+  /* Syntax highlighting — 잉크 블루 계열. 코드 블록(surface) 위에서 5:1 이상 */
+  --code-keyword: var(--accent);
+  --code-string: #0f6b62;
+  --code-number: #5b3fc4;
+  --code-title: #1e2a78;
+  --code-attr: #2f5f9e;
   --code-comment: var(--muted);
 
   /* shadcn token mapping */
@@ -65,11 +65,10 @@
     --success: #4ade80;
     --destructive: #f87171;
 
-    --code-keyword: #fb923c;
-    --code-string: #86efac;
-    --code-number: #93c5fd;
-    --code-title: #c4b5fd;
-    --code-attr: #5eead4;
+    --code-string: #7dd3c0;
+    --code-number: #b8a6ff;
+    --code-title: #c7d0ff;
+    --code-attr: #8ec5ff;
   }
 }
 
